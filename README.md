@@ -90,7 +90,7 @@ Many soundbars have an auto-sleep feature that turns them off after a period of 
 
 | Component | Description |
 |-----------|-------------|
-| **Audio** | 50Hz sine wave, 2-second duration, minimal volume (1%) |
+| **Audio** | 50Hz sine wave, 3-second duration, minimal volume |
 | **Timer** | Uses `Timer.scheduledTimer` for interval-based playback |
 | **Framework** | SwiftUI + AVFoundation |
 | **Storage** | UserDefaults for persisting preferences |
