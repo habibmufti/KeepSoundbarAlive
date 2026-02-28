@@ -10,6 +10,7 @@
 		1A0000010000000000000001 /* KeepSoundbarAliveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000001 /* KeepSoundbarAliveApp.swift */; };
 		1A0000010000000000000002 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000002 /* MenuBarView.swift */; };
 		1A0000010000000000000003 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000003 /* AudioPlayer.swift */; };
+		1A0000010000000000000006 /* AudioDeviceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000006 /* AudioDeviceMonitor.swift */; };
 		1A0000010000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000004 /* Assets.xcassets */; };
 		1A0000010000000000000005 /* tone_50hz.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000020000000000000005 /* tone_50hz.wav */; };
 /* End PBXBuildFile section */
@@ -18,6 +19,7 @@
 		1A0000020000000000000001 /* KeepSoundbarAliveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepSoundbarAliveApp.swift; sourceTree = "<group>"; };
 		1A0000020000000000000002 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		1A0000020000000000000003 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		1A0000020000000000000006 /* AudioDeviceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceMonitor.swift; sourceTree = "<group>"; };
 		1A0000020000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A0000020000000000000005 /* tone_50hz.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = tone_50hz.wav; sourceTree = "<group>"; };
 		1A0000030000000000000001 /* KeepSoundbarAlive.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeepSoundbarAlive.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -49,6 +51,7 @@
 				1A0000020000000000000001 /* KeepSoundbarAliveApp.swift */,
 				1A0000020000000000000002 /* MenuBarView.swift */,
 				1A0000020000000000000003 /* AudioPlayer.swift */,
+				1A0000020000000000000006 /* AudioDeviceMonitor.swift */,
 				1A0000020000000000000004 /* Assets.xcassets */,
 				1A0000050000000000000004 /* Resources */,
 				1A0000030000000000000002 /* KeepSoundbarAlive.entitlements */,
@@ -145,6 +148,7 @@
 				1A0000010000000000000001 /* KeepSoundbarAliveApp.swift in Sources */,
 				1A0000010000000000000002 /* MenuBarView.swift in Sources */,
 				1A0000010000000000000003 /* AudioPlayer.swift in Sources */,
+				1A0000010000000000000006 /* AudioDeviceMonitor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

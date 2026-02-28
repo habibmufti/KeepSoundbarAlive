@@ -28,9 +28,9 @@ struct MenuBarView: View {
             // Status
             HStack {
                 Circle()
-                    .fill(appState.isEnabled ? Color.green : Color.gray)
+                    .fill(statusColor)
                     .frame(width: 8, height: 8)
-                Text(appState.isEnabled ? "Active" : "Inactive")
+                Text(statusText)
                     .foregroundColor(.secondary)
                 Spacer()
             }
@@ -40,6 +40,55 @@ struct MenuBarView: View {
             Toggle("Keep Soundbar Active", isOn: $appState.isEnabled)
                 .toggleStyle(.switch)
                 .padding(.horizontal)
+            
+            Divider()
+            
+            // Target Device Picker
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Target Audio Device")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                
+                Picker("Device", selection: Binding(
+                    get: { appState.deviceMonitor.targetDeviceUID ?? "" },
+                    set: { newValue in
+                        appState.deviceMonitor.targetDeviceUID = newValue.isEmpty ? nil : newValue
+                        appState.updatePlaybackState()
+                    }
+                )) {
+                    Text("Any Device (Always Active)")
+                        .tag("")
+                    Divider()
+                    ForEach(appState.deviceMonitor.outputDevices) { device in
+                        Text(device.name).tag(device.uid)
+                    }
+                }
+                .labelsHidden()
+                
+                if let targetName = appState.deviceMonitor.targetDeviceName {
+                    HStack(spacing: 4) {
+                        Image(systemName: appState.deviceMonitor.isTargetDeviceConnected
+                              ? "checkmark.circle.fill" : "xmark.circle.fill")
+                            .foregroundColor(appState.deviceMonitor.isTargetDeviceConnected ? .green : .red)
+                            .font(.caption)
+                        Text(appState.deviceMonitor.isTargetDeviceConnected
+                             ? "\(targetName) connected"
+                             : "\(targetName) disconnected")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                } else if let uid = appState.deviceMonitor.targetDeviceUID, !uid.isEmpty {
+                    HStack(spacing: 4) {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundColor(.red)
+                            .font(.caption)
+                        Text("Saved device not found")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+            }
+            .padding(.horizontal)
             
             Divider()
             
@@ -83,6 +132,23 @@ struct MenuBarView: View {
         }
         .frame(width: 280)
         .padding(.vertical, 4)
+    }
+    
+    private var statusColor: Color {
+        if !appState.isEnabled {
+            return .gray
+        }
+        return appState.deviceMonitor.isTargetDeviceConnected ? .green : .orange
+    }
+    
+    private var statusText: String {
+        if !appState.isEnabled {
+            return "Inactive"
+        }
+        if !appState.deviceMonitor.isTargetDeviceConnected {
+            return "Waiting for device..."
+        }
+        return "Active"
     }
     
     func formatInterval(_ seconds: Double) -> String {
